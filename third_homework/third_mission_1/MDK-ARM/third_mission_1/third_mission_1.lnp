@@ -1,0 +1,25 @@
+--cpu Cortex-M3
+"third_mission_1\startup_stm32f103xb.o"
+"third_mission_1\crcs.o"
+"third_mission_1\main.o"
+"third_mission_1\stm32f1xx_it.o"
+"third_mission_1\stm32f1xx_hal_msp.o"
+"third_mission_1\stm32f1xx_hal_gpio_ex.o"
+"third_mission_1\stm32f1xx_hal_tim.o"
+"third_mission_1\stm32f1xx_hal_tim_ex.o"
+"third_mission_1\stm32f1xx_hal.o"
+"third_mission_1\stm32f1xx_hal_rcc.o"
+"third_mission_1\stm32f1xx_hal_rcc_ex.o"
+"third_mission_1\stm32f1xx_hal_gpio.o"
+"third_mission_1\stm32f1xx_hal_dma.o"
+"third_mission_1\stm32f1xx_hal_cortex.o"
+"third_mission_1\stm32f1xx_hal_pwr.o"
+"third_mission_1\stm32f1xx_hal_flash.o"
+"third_mission_1\stm32f1xx_hal_flash_ex.o"
+"third_mission_1\stm32f1xx_hal_exti.o"
+"third_mission_1\stm32f1xx_hal_uart.o"
+"third_mission_1\system_stm32f1xx.o"
+--strict --scatter "third_mission_1\third_mission_1.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "third_mission_1.map" -o third_mission_1\third_mission_1.axf
