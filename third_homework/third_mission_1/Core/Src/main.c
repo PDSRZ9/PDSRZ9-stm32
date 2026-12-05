@@ -114,15 +114,10 @@ int main(void)
 		if(rx_done==1)
 		{
 			rx_done=0;
-			if(CRC08_Verify(rx_data,3)&&rx_data[0]==0xa5)
-			{
-				angle=rx_data[1];
-				ccr=2000*angle/180+500;
-				__HAL_TIM_SET_COMPARE(&htim2,TIM_CHANNEL_4,ccr);
-				HAL_UART_Transmit_DMA(&huart1 ,&angle,1);			
-			}
-			
-			HAL_UART_Receive_DMA(&huart1,rx_data,3);
+			angle=rx_data[1];
+			ccr=2000*angle/180+500;
+			__HAL_TIM_SET_COMPARE(&htim2,TIM_CHANNEL_4,ccr);
+			HAL_UART_Transmit_DMA(&huart1 ,&angle,1);						
 		}
 		
 
@@ -309,13 +304,12 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
 	if(huart->Instance==USART1)
 	{
-
-
-		
-			rx_done=1;
-	
-		
-		
+			if(CRC08_Verify(rx_data,3)&&rx_data[0]==0xa5)
+			{
+				rx_done=1;
+			}
+				HAL_UART_Receive_DMA(&huart1,rx_data,3);
+			
 	}
 }
 /* USER CODE END 4 */

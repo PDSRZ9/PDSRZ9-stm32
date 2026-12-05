@@ -21,25 +21,22 @@ Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.3.1.0
 Dialog DLL:      TCM.DLL V1.56.6.0
  
 <h2>Project:</h2>
-D:\stm32\third_mission_1\MDK-ARM\third_mission_1.uvprojx
+D:\rm_homework\third_homework\third_mission_1\MDK-ARM\third_mission_1.uvprojx
 Project File Date:  12/05/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V6.24', folder: 'D:\keil5-stm\ARM\ARMCLANG\Bin'
 Build target 'third_mission_1'
-compiling stm32f1xx_hal_msp.c...
-../Core/Src/main.c(122): warning: passing 'volatile uint8_t *' (aka 'volatile unsigned char *') to parameter of type 'const uint8_t *' (aka 'const unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
-  122 |                                 HAL_UART_Transmit_DMA(&huart1 ,&angle,1);                       
-      |                                                                ^~~~~~
+../Core/Src/main.c(120): warning: passing 'volatile uint8_t *' (aka 'volatile unsigned char *') to parameter of type 'const uint8_t *' (aka 'const unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  120 |                         HAL_UART_Transmit_DMA(&huart1 ,&angle,1);                                               
+      |                                                        ^~~~~~
 ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_uart.h(753): note: passing argument to parameter 'pData' here
   753 | HAL_StatusTypeDef HAL_UART_Transmit_DMA(UART_HandleTypeDef *huart, const uint8_t *pData, uint16_t Size);
       |                                                                                   ^
 1 warning generated.
 compiling main.c...
-compiling stm32f1xx_it.c...
-assembling startup_stm32f103xb.s...
 linking...
-Program Size: Code=10292 RO-data=568 RW-data=16 ZI-data=1928  
+Program Size: Code=10286 RO-data=566 RW-data=16 ZI-data=1928  
 FromELF: creating hex file...
 "third_mission_1\third_mission_1.axf" - 0 Error(s), 1 Warning(s).
 
